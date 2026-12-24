@@ -72,6 +72,10 @@ describe("roster cards", () => {
         expect(card).toContain("<dt>engine</dt><dd>Codex (OMX) · ");
         expect(card).not.toContain("<dt>repo</dt>");
         expect(card).toContain("<dt>เกิด</dt><dd>2026-10-16</dd>");
+      } else if (id!.endsWith("-gemini")) {
+        expect(card).toContain('class="eng eng-gemini">Gemini</span>');
+        expect(card).toContain("<dt>engine</dt><dd>Antigravity CLI · ");
+        expect(card).not.toContain("<dt>repo</dt>");
       } else if (id!.endsWith("-grok")) {
         expect(card).toContain('class="eng eng-grok">Grok</span>');
         expect(card).toContain("<dt>engine</dt><dd>Grok Build · ");
@@ -106,10 +110,27 @@ describe("roster cards", () => {
     expect(card).toContain('data-session="115-sonar-grok"');
     expect(card).toContain('class="card p-water"');
     expect(card).toContain('<span class="emo">🔊</span>Sonar');
-    expect(card).toContain("<p class=\"role\">ผู้ตรวจ อ่านอย่างเดียว · ใต้ Tide</p>");
-    expect(card).toContain("<dt>engine</dt><dd>Grok Build · grok-4.7-build</dd>");
+    expect(card).toContain("<p class=\"role\">ผู้ตรวจ PR อ่านอย่างเดียว · ความเห็นที่สาม (ไม่ใช่ gate) · รายงาน Tide</p>");
+    expect(card).toContain("<dt>engine</dt><dd>Grok Build · grok-4.7</dd>");
     expect(card).toContain("<dt>เกิด</dt><dd>2026-11-24</dd>");
     expect(html).toContain(".eng-grok {");
+  });
+  test("tide-80: Beacon (Antigravity CLI · Gemini, trial, under Horizon via Sextant) follows Buoy in Research", () => {
+    const index = agents.findIndex((card) => card.includes('data-session="144-buoy-omx"'));
+    const card = agents[index + 1];
+    expect(card).toContain('data-session="145-beacon-gemini"');
+    expect(card).toContain('class="card p-dawn"');
+    expect(card).toContain('<span class="emo">🗼</span>Beacon <span class="tag">ทดลอง · เกิด 2026-12-25</span>');
+    expect(card).toContain("<dt>engine</dt><dd>Antigravity CLI · Gemini Neon</dd>");
+    expect(card).toContain("<dt>รายงาน</dt><dd>Horizon (ผ่าน Sextant)</dd>");
+    expect(html).toContain(".eng-gemini {");
+    expect(html).toContain('<code>145-beacon-gemini</code><span class="planned">ทดลอง</span>');
+  });
+  test("tide-80: data date is 2026-12-25 everywhere; Chart has no planned tag in the model table", () => {
+    expect(html.split("ข้อมูล ณ 2026-12-25").length).toBe(4);
+    expect(html).not.toMatch(/ข้อมูล ณ 2026-(?!12-25)/);
+    expect(html).toContain('<code>142-chart</code></td>');
+    expect(html).toContain("🔊 Sonar ความเห็นที่สาม");
   });
   test("Chart is born; unknown peer model stays explicit; workflow note appears once", () => {
     const chart = agents.find((card) => card.includes('data-session="142-chart"'))!;

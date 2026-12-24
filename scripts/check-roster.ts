@@ -4,16 +4,19 @@ export const ROSTER_PATH = join(import.meta.dir, "..", "data", "roster.json");
 
 export type Team = "root" | "peer" | "software" | "marketing" | "finance" | "research" | "estate";
 
-export type Engine = "claude" | "codex" | "grok";
+export type Engine = "claude" | "codex" | "grok" | "gemini";
 /** badge text and the engine label cards/model table show before the model (claude shows "Claude · <model>") */
 export const ENGINES: Record<Engine, { badge: string; label: string }> = {
   claude: { badge: "Claude", label: "Claude" },
   codex: { badge: "Codex", label: "Codex (OMX)" },
   grok: { badge: "Grok", label: "Grok Build" },
+  gemini: { badge: "Gemini", label: "Antigravity CLI" },
 };
-/** non-Claude engines run a named model chosen per member (roster carries model + effort) */
-const PINNED = ["codex", "grok"] as const;
+/** non-Claude engines run a named model chosen per member (roster carries the model) */
+const PINNED = ["codex", "grok", "gemini"] as const;
 const isPinned = (e: string) => (PINNED as readonly string[]).includes(e);
+/** engines whose CLI takes a reasoning effort we record (agy has none we can read, so gemini only needs model) */
+const NEEDS_EFFORT = ["codex", "grok"];
 
 export interface Member {
   session: string;
@@ -51,7 +54,8 @@ export function rosterErrors(html: string, roster: Member[]): string[] {
     seen.add(m.session);
     if (!TEAMS.has(m.team)) errors.push(`${m.session}: unknown team ${m.team}`);
     if (!Object.hasOwn(ENGINES, m.engine)) errors.push(`${m.session}: unknown engine ${m.engine}`);
-    if (isPinned(m.engine) && (!m.model || !m.effort)) errors.push(`${m.session}: ${m.engine} member needs model and effort`);
+    if (NEEDS_EFFORT.includes(m.engine) && (!m.model || !m.effort)) errors.push(`${m.session}: ${m.engine} member needs model and effort`);
+    else if (isPinned(m.engine) && !m.model) errors.push(`${m.session}: ${m.engine} member needs model`);
   }
 
   const cards = new Map<string, { body: string; at: number }>();

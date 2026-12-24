@@ -20,9 +20,29 @@ describe("data/roster.json is the single source of engine/model", () => {
     ]);
   });
 
-  test("tide-63: Sonar is the Grok member with model and effort", () => {
+  test("tide-63/tide-80: Sonar is the Grok member; model = what its sessions run (grok-4.7, checked 2026-12-25)", () => {
     const grok = roster.filter((m) => m.engine === "grok").map(({ session, name, team, model, effort }) => [session, name, team, model, effort]);
-    expect(grok).toEqual([["115-sonar-grok", "Sonar", "software", "grok-4.7-build", "high"]]);
+    expect(grok).toEqual([["115-sonar-grok", "Sonar", "software", "grok-4.7", "high"]]);
+  });
+
+  test("tide-80: Beacon is the Gemini member under Research with a model and no effort", () => {
+    const gemini = roster.filter((m) => m.engine === "gemini").map(({ session, name, team, model, effort }) => [session, name, team, model, effort]);
+    expect(gemini).toEqual([["145-beacon-gemini", "Beacon", "research", "Gemini Neon", undefined]]);
+  });
+
+  test("tide-80: gemini needs a model; wrong badge, card or table engine fails the check", () => {
+    const noModel = roster.map((m) => (m.session === "145-beacon-gemini" ? { ...m, model: null } : m));
+    expect(rosterErrors(html, noModel).join("\n")).toContain("145-beacon-gemini: gemini member needs model");
+    for (const [mutate, want] of [
+      [(s: string) => s.replace('class="eng eng-gemini">Gemini</span>', 'class="eng eng-claude">Claude</span>'), "145-beacon-gemini: badge is not Gemini"],
+      [(s: string) => s.replace("<dd>Antigravity CLI · Gemini Neon</dd>", "<dd>Antigravity CLI</dd>"), "145-beacon-gemini: card engine"],
+      [(s: string) => s.replace('<td>Antigravity CLI · <span class="m">Gemini Neon</span>', '<td class="m">Gemini Neon'), "145-beacon-gemini: model table engine is not gemini"],
+      [(s: string) => s.replace('<td>Antigravity CLI · <span class="m">Gemini Neon</span>', "<td>Antigravity CLI</td><td>"), "without a model"],
+    ] as const) {
+      const drifted = mutate(html);
+      expect(drifted).not.toBe(html);
+      expect(rosterErrors(drifted, roster).join("\n")).toContain(want);
+    }
   });
 
   test("tide-63: grok needs model + effort; wrong badge, card or table engine fails the check", () => {
@@ -32,9 +52,9 @@ describe("data/roster.json is the single source of engine/model", () => {
     expect(rosterErrors(html, unknown).join("\n")).toContain("115-sonar-grok: unknown engine gpt");
     for (const [mutate, want] of [
       [(s: string) => s.replace('class="eng eng-grok">Grok</span>', 'class="eng eng-claude">Claude</span>'), "115-sonar-grok: badge is not Grok"],
-      [(s: string) => s.replace("<dd>Grok Build · grok-4.7-build</dd>", "<dd>Grok Build</dd>"), "115-sonar-grok: card engine"],
-      [(s: string) => s.replace('<td>Grok Build · <span class="m">grok-4.7-build</span>', '<td class="m">grok-4.7-build'), "115-sonar-grok: model table engine is not grok"],
-      [(s: string) => s.replace('<td>Grok Build · <span class="m">grok-4.7-build</span>', "<td>Grok Build</td><td>"), "without a model"],
+      [(s: string) => s.replace("<dd>Grok Build · grok-4.7</dd>", "<dd>Grok Build</dd>"), "115-sonar-grok: card engine"],
+      [(s: string) => s.replace('<td>Grok Build · <span class="m">grok-4.7</span>', '<td class="m">grok-4.7'), "115-sonar-grok: model table engine is not grok"],
+      [(s: string) => s.replace('<td>Grok Build · <span class="m">grok-4.7</span>', "<td>Grok Build</td><td>"), "without a model"],
     ] as const) {
       const drifted = mutate(html);
       expect(drifted).not.toBe(html);
