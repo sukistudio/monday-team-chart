@@ -349,7 +349,7 @@
       <span class="badge water">🌊 Software · 6 ตัว</span>
       <span class="badge gold">🌕 Marketing · 4 ตัว + 1 รอเกิด</span>
       <span class="badge harbor">⚓ Finance · 3 ตัว + 1 รอเกิด</span>
-      <span class="badge dawn">🌅 Research · 5 ตัว + 1 ทดลอง</span>
+      <span class="badge dawn">🌅 Research · 6 ตัว</span>
       <span class="badge p-estate">🏡 Real Estate · 4 ตัว</span>
     </div>
   </div>
@@ -469,10 +469,11 @@
             </article>
             <article class="card p-water" data-session="115-sonar-grok">
               <p class="who"><span class="emo">🔊</span>Sonar <span class="tag">reviewer</span> <span class="eng eng-grok">Grok</span></p>
-              <p class="role">ผู้ตรวจ PR อ่านอย่างเดียว · ความเห็นที่สาม (ไม่ใช่ gate) · รายงาน Tide</p>
+              <p class="role">นักพัฒนาและผู้ตรวจ PR (Grok) ทีม Software — เขียนโค้ดและตรวจงาน ส่งผ่าน PR ให้ Shore ตรวจ · รายงาน Tide</p>
               <dl>
                 <dt>session</dt><dd><code>115-sonar-grok</code></dd>
                 <dt>engine</dt><dd>Grok Build · grok-4.7</dd>
+                <dt>รายงาน</dt><dd>Tide (PR → Shore)</dd>
                 <dt>เกิด</dt><dd>2026-11-24</dd>
               </dl>
             </article>
@@ -645,12 +646,12 @@
               </dl>
             </article>
             <article class="card p-dawn" data-session="145-beacon-gemini">
-              <p class="who"><span class="emo">🗼</span>Beacon <span class="tag">ทดลอง · เกิด 2026-12-25</span> <span class="eng eng-gemini">Gemini</span></p>
-              <p class="role">ผู้ค้นและตรวจข้อมูล ความเห็นที่สอง · อ่านอย่างเดียว · ผลเป็น input ให้ Sextant/Horizon (ไม่ใช่ gate)</p>
+              <p class="who"><span class="emo">🗼</span>Beacon <span class="tag">ทำงานอยู่ · เกิด 2026-12-25</span> <span class="eng eng-gemini">Gemini</span></p>
+              <p class="role">นักค้นคว้าและผู้ตรวจข้อมูล (Gemini) ทีม Research — ค้นเว็บ ตรวจตัวเลข และร่างงานวิจัย ส่งผ่าน PR ให้ Sextant ตรวจ · รายงาน Horizon</p>
               <dl>
                 <dt>session</dt><dd><code>145-beacon-gemini</code></dd>
                 <dt>engine</dt><dd>Antigravity CLI · Gemini Neon</dd>
-                <dt>รายงาน</dt><dd>Horizon (ผ่าน Sextant)</dd>
+                <dt>รายงาน</dt><dd>Horizon (PR → Sextant)</dd>
               </dl>
             </article>
           </div>
@@ -726,7 +727,7 @@
           <li><b>🌙 Monday → 🌊 Tide</b><span>brief</span></li>
           <li><b>🌊 Ripple / Swell</b><span>dev เขียน code ใน worktree ของตัวเอง</span></li>
           <li><b>🔀 PR</b><span>branch → main · dev ไม่ merge เอง</span></li>
-          <li><b>🔊 Sonar ความเห็นที่สาม</b><span>อ่านอย่างเดียว · ไม่ใช่ gate · ผลส่ง Tide</span></li>
+          <li><b>🔊 Sonar</b><span>เขียนโค้ดและตรวจงาน ส่งผ่าน PR ให้ Shore ตรวจ · รายงาน Tide</span></li>
           <li><b>🏖️ Shore QA</b><span>ตรวจตาม checklist · FAIL → แก้บน PR เดิม</span></li>
           <li><b>🌊 Tide merge</b><span>เมื่อ QA PASS + review</span></li>
         </ol>
@@ -759,7 +760,8 @@
         <ol class="steps">
           <li><b>🕕 script สแกน 3 รอบ/วัน</b><span>แหล่งฟรี/public · ไม่ใช่ agent เปิดทิ้ง</span></li>
           <li><b>🔭 Scout คัด</b><span>digest รายวัน ≤ 5 บรรทัด (ไม่มีอะไรน่าสนใจ = "วันนี้ไม่มี")</span></li>
-          <li><b>🧭 Sextant fact-check</b><span>ทุกข้ออ้างมีแหล่งจริง · ตัวเลขตรง · 🗼 Beacon ตรวจซ้ำเป็นความเห็นที่สอง (ทดลอง · ไม่ใช่ gate)</span></li>
+          <li><b>🗼 Beacon</b><span>ค้นเว็บ ตรวจตัวเลข และร่างงานวิจัย ส่งผ่าน PR ให้ Sextant ตรวจ · รายงาน Horizon</span></li>
+          <li><b>🧭 Sextant fact-check</b><span>ทุกข้ออ้างมีแหล่งจริง · ตัวเลขตรง</span></li>
           <li><b>🌅 Horizon</b><span>merge เมื่อ Sextant PASS · ทุกศุกร์สังเคราะห์ Opportunity Report</span></li>
           <li class="approve"><b>👤 เปรมเลือก</b><span>สนใจ / ปัด / รอ — ผ่าน Monday</span></li>
           <li><b>🌙 Monday</b><span>แปลงโอกาสที่เลือกเป็น brief ให้ทีมสร้าง</span></li>
@@ -802,7 +804,7 @@
         <tr><td>🌊 Swell <code>112-swell</code></td><td class="m">Opus 5.5</td><td>dev สาย skill / workflow</td></tr>
         <tr><td>🏖️ Shore <code>113-shore</code></td><td class="m">Sonnet 5.5</td><td>ทำตาม checklist + รัน test จริง</td></tr>
         <tr><td>🌀 Eddy <code>114-eddy-omx</code></td><td>Codex (OMX) · <span class="m">gpt-6.1-sol</span></td><td>ลงมือใน worktree · เปิด PR ให้ Claude review/QA</td></tr>
-        <tr><td>🔊 Sonar <code>115-sonar-grok</code></td><td>Grok Build · <span class="m">grok-4.7</span></td><td>ตรวจ PR แบบอ่านอย่างเดียว · ความเห็นที่สาม ไม่ใช่ gate · รายงาน Tide</td></tr>
+        <tr><td>🔊 Sonar <code>115-sonar-grok</code></td><td>Grok Build · <span class="m">grok-4.7</span></td><td>นักพัฒนาและผู้ตรวจ PR (Grok) ทีม Software — เขียนโค้ดและตรวจงาน ส่งผ่าน PR ให้ Shore ตรวจ · รายงาน Tide</td></tr>
         <tr class="group team-marketing"><td colspan="3">🌕 ทีม Marketing</td></tr>
         <tr><td>🌕 Beam <code>12-beam</code></td><td class="m">Fable 5.1 → Opus 5.5</td><td>lead: strategy / มอบงาน / review + merge</td></tr>
         <tr><td>✨ Glow <code>121-glow</code></td><td class="m">Opus 5.5</td><td>งานเขียนไทยเป็นหน้าตาแบรนด์</td></tr>
@@ -820,7 +822,7 @@
         <tr><td>🗺️ Chart <code>142-chart</code></td><td class="m">Opus 5.5</td><td>เจาะลึกตลาด/คู่แข่ง/โมเดลหาเงิน ให้เหตุผลหลายชั้น</td></tr>
         <tr><td>🧭 Sextant <code>143-sextant</code></td><td class="m">Sonnet 5.5</td><td>checklist fact-check — ตรวจแหล่งและตัวเลข</td></tr>
         <tr><td>🛟 Buoy <code>144-buoy-omx</code></td><td>Codex (OMX) · <span class="m">gpt-6-luna</span></td><td>ลงมือใน worktree · เปิด PR ให้ Claude review/QA</td></tr>
-        <tr><td>🗼 Beacon <code>145-beacon-gemini</code><span class="planned">ทดลอง</span></td><td>Antigravity CLI · <span class="m">Gemini Neon</span></td><td>ค้น/ตรวจข้อมูลเป็นความเห็นที่สอง ต่างค่าย engine · อ่านอย่างเดียว</td></tr>
+        <tr><td>🗼 Beacon <code>145-beacon-gemini</code></td><td>Antigravity CLI · <span class="m">Gemini Neon</span></td><td>นักค้นคว้าและผู้ตรวจข้อมูล (Gemini) ทีม Research — ค้นเว็บ ตรวจตัวเลข และร่างงานวิจัย ส่งผ่าน PR ให้ Sextant ตรวจ · รายงาน Horizon</td></tr>
         <tr class="group team-estate"><td colspan="3">🏡 ทีม Real Estate</td></tr>
         <tr><td>🏡 Atlas <code>15-atlas</code></td><td class="m">Fable 5.1</td><td>lead: ดีล/ประมูล/เช่า · เตรียมบริษัท agent</td></tr>
         <tr><td>📐 Survey <code>151-survey</code></td><td class="m">Opus 5.5</td><td>นักวิเคราะห์ดีล</td></tr>

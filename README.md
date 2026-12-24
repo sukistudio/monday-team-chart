@@ -47,7 +47,7 @@ vercel --prod --yes
 
 - หน้า public: ห้ามชื่อ repo private (ใช้ "repo ข้อมูลการเงิน" / "เครื่องมือวิดีโอแผนที่") · `*-oracle` โชว์ได้ · ไม่มีตัวเลขเงิน/ชื่อบัญชี/ธนาคาร
 - หน้า public: ห้ามชื่อ repo ข้อมูลวิจัย (private) — เขียน "repo ข้อมูลวิจัย"
-- Chart เกิดแล้ว 2026-10-16; Prism/Compass ยังรอเกิด (ตรวจ 2026-12-25: ไม่มี tmux session/fleet) · Beacon ป้าย "ทดลอง" จนกว่าการทดลองจะปิด · engine `gemini` ต้องมี model (ไม่เก็บ effort เพราะ agy ไม่มีค่าให้อ่าน) · feed check ไม่อัปเดตบทบาท/รุ่น/วันเกิดให้เอง
+- Chart เกิดแล้ว 2026-10-16; Prism/Compass ยังรอเกิด (ตรวจ 2026-12-25: ไม่มี tmux session/fleet) · Sonar/Beacon เป็นสมาชิกปกติตั้งแต่ 2026-12-25 (tide-83: บทบาทตามที่ Monday เคาะ) · engine `gemini` ต้องมี model (ไม่เก็บ effort เพราะ agy ไม่มีค่าให้อ่าน) · feed check ไม่อัปเดตบทบาท/รุ่น/วันเกิดให้เอง
 - สีทีม: Software ฟ้า · Marketing ทอง · Finance เขียว · **Research fuchsia `#E879F9`** (พื้น `#4A044E` · โหมดสว่าง `#A21CAF`) — ค่าเดียวกับ office · ไม่ใช้ส้ม `#FB923C` เพราะชนสี "รอเปรม" ใน office
 - layout ผังทีม: ≥ 1200px 4 คอลัมน์ (กว้างกว่าเนื้อหา) · 761–1199px 2×2 · ≤ 760px คอลัมน์เดียว
 

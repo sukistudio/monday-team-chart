@@ -110,7 +110,8 @@ describe("roster cards", () => {
     expect(card).toContain('data-session="115-sonar-grok"');
     expect(card).toContain('class="card p-water"');
     expect(card).toContain('<span class="emo">🔊</span>Sonar');
-    expect(card).toContain("<p class=\"role\">ผู้ตรวจ PR อ่านอย่างเดียว · ความเห็นที่สาม (ไม่ใช่ gate) · รายงาน Tide</p>");
+    expect(card).toContain("<p class=\"role\">นักพัฒนาและผู้ตรวจ PR (Grok) ทีม Software — เขียนโค้ดและตรวจงาน ส่งผ่าน PR ให้ Shore ตรวจ · รายงาน Tide</p>");
+    expect(card).toContain("<dt>รายงาน</dt><dd>Tide (PR → Shore)</dd>");
     expect(card).toContain("<dt>engine</dt><dd>Grok Build · grok-4.7</dd>");
     expect(card).toContain("<dt>เกิด</dt><dd>2026-11-24</dd>");
     expect(html).toContain(".eng-grok {");
@@ -120,17 +121,30 @@ describe("roster cards", () => {
     const card = agents[index + 1];
     expect(card).toContain('data-session="145-beacon-gemini"');
     expect(card).toContain('class="card p-dawn"');
-    expect(card).toContain('<span class="emo">🗼</span>Beacon <span class="tag">ทดลอง · เกิด 2026-12-25</span>');
+    expect(card).toContain('<span class="emo">🗼</span>Beacon <span class="tag">ทำงานอยู่ · เกิด 2026-12-25</span>');
     expect(card).toContain("<dt>engine</dt><dd>Antigravity CLI · Gemini Neon</dd>");
-    expect(card).toContain("<dt>รายงาน</dt><dd>Horizon (ผ่าน Sextant)</dd>");
+    expect(card).toContain("<dt>รายงาน</dt><dd>Horizon (PR → Sextant)</dd>");
+    expect(card).toContain("<p class=\"role\">นักค้นคว้าและผู้ตรวจข้อมูล (Gemini) ทีม Research — ค้นเว็บ ตรวจตัวเลข และร่างงานวิจัย ส่งผ่าน PR ให้ Sextant ตรวจ · รายงาน Horizon</p>");
     expect(html).toContain(".eng-gemini {");
-    expect(html).toContain('<code>145-beacon-gemini</code><span class="planned">ทดลอง</span>');
+    expect(html).toContain('<code>145-beacon-gemini</code></td>');
   });
   test("tide-80: data date is 2026-12-25 everywhere; Chart has no planned tag in the model table", () => {
     expect(html.split("ข้อมูล ณ 2026-12-25").length).toBe(4);
     expect(html).not.toMatch(/ข้อมูล ณ 2026-(?!12-25)/);
     expect(html).toContain('<code>142-chart</code></td>');
-    expect(html).toContain("🔊 Sonar ความเห็นที่สาม");
+    expect(html).toContain("<li><b>🔊 Sonar</b><span>เขียนโค้ดและตรวจงาน ส่งผ่าน PR ให้ Shore ตรวจ · รายงาน Tide</span></li>");
+    expect(html).toContain("<li><b>🗼 Beacon</b><span>ค้นเว็บ ตรวจตัวเลข และร่างงานวิจัย ส่งผ่าน PR ให้ Sextant ตรวจ · รายงาน Horizon</span></li>");
+  });
+  test("tide-83: Sonar and Beacon are regular members — no trial / read-only / not-a-gate wording anywhere about them", () => {
+    for (const id of ["115-sonar-grok", "145-beacon-gemini"]) {
+      const card = agents.find((c) => c.includes(`data-session="${id}"`))!;
+      const row = html.split("\n").find((l) => l.includes(`<code>${id}</code>`))!;
+      for (const text of [card, row]) expect(text).not.toMatch(/ทดลอง|อ่านอย่างเดียว|ไม่ใช่ gate|ความเห็นที่/);
+    }
+    const flows = html.split('<section aria-labelledby="h-flow">')[1]!.split("</section>")[0]!;
+    expect(flows).not.toMatch(/ทดลอง|ไม่ใช่ gate|ความเห็นที่/);
+    expect(html).not.toContain("ทดลอง");
+    expect(html).toContain("🌅 Research · 6 ตัว</span>");
   });
   test("Chart is born; unknown peer model stays explicit; workflow note appears once", () => {
     const chart = agents.find((card) => card.includes('data-session="142-chart"'))!;
