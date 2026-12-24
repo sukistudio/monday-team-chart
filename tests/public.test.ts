@@ -145,6 +145,7 @@ describe("roster cards", () => {
     const flows = html.split('<section aria-labelledby="h-flow">')[1]!.split("</section>")[0]!;
     expect(flows).not.toMatch(/ทดลอง|ไม่ใช่ gate|ความเห็นที่/);
     expect(html).not.toContain("ทดลอง");
+    expect(readFileSync(join(import.meta.dir, "..", "README.md"), "utf8")).not.toMatch(/ทดลอง|ไม่ใช่ gate|ความเห็นที่/);
     expect(html).toContain("🌅 Research · 6 ตัว</span>");
   });
   test("Chart is born; unknown peer model stays explicit; workflow note appears once", () => {

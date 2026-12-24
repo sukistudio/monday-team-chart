@@ -1,6 +1,6 @@
 # monday-team-chart
 
-**Monday Team 🌙🐾 — ทีมของเปรม** · ผัง 5 ทีม: Software (Tide 🌊) · Marketing (Beam 🌕) · Finance (Harbor ⚓) · Research (Horizon 🌅) · Real Estate (Atlas 🏡) · ข้อมูล ณ 2026-12-25 · ไล่ engine/model ทุกตัวตาม process จริง ([audit](docs/2026-12-25_roster-audit.md)) · เพิ่ม Sonar (Grok Build) ใต้ Tide และ Beacon (Antigravity CLI · Gemini · ทดลอง) ใต้ Horizon · ตรวจรายชื่อกับ public feed v3 ก่อน deploy
+**Monday Team 🌙🐾 — ทีมของเปรม** · ผัง 5 ทีม: Software (Tide 🌊) · Marketing (Beam 🌕) · Finance (Harbor ⚓) · Research (Horizon 🌅) · Real Estate (Atlas 🏡) · ข้อมูล ณ 2026-12-25 · ไล่ engine/model ทุกตัวตาม process จริง ([audit](docs/2026-12-25_roster-audit.md)) · เพิ่ม Sonar (Grok Build) ใต้ Tide และ Beacon (Antigravity CLI · Gemini) ใต้ Horizon · ตรวจรายชื่อกับ public feed v3 ก่อน deploy
 
 - เว็บ: https://monday-team-chart.vercel.app
 - URL เก่า https://software-team-chart.vercel.app → หน้า redirect มาที่นี่ (repo นี้เดิมชื่อ `software-team-chart`)
