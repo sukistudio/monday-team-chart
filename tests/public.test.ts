@@ -104,12 +104,13 @@ describe("roster cards", () => {
       expect(card).toContain(`<p class="role">${role}</p>`);
     }
   });
-  test("tide-63: Sonar (Grok Build, read-only reviewer under Tide) follows Eddy in Software", () => {
+  test("tide-63/tide-83: Sonar (Grok Build, dev + PR reviewer under Tide) follows Eddy in Software", () => {
     const index = agents.findIndex((card) => card.includes('data-session="114-eddy-omx"'));
     const card = agents[index + 1];
     expect(card).toContain('data-session="115-sonar-grok"');
     expect(card).toContain('class="card p-water"');
-    expect(card).toContain('<span class="emo">🔊</span>Sonar');
+    expect(card).toContain('<span class="emo">🔊</span>Sonar <span class="tag">ทำงานอยู่ · เกิด 2026-11-24</span>');
+    expect(card).not.toContain("reviewer");
     expect(card).toContain("<p class=\"role\">นักพัฒนาและผู้ตรวจ PR (Grok) ทีม Software — เขียนโค้ดและตรวจงาน ส่งผ่าน PR ให้ Shore ตรวจ · รายงาน Tide</p>");
     expect(card).toContain("<dt>รายงาน</dt><dd>Tide (PR → Shore)</dd>");
     expect(card).toContain("<dt>engine</dt><dd>Grok Build · grok-4.7</dd>");
